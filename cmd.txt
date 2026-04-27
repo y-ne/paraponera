@@ -1,0 +1,34 @@
+# Change timezone
+uci get system.@system[0].timezone
+uci get system.@system[0].zonename
+date
+
+# Getting the system hostname
+uci get system.@system[0].hostname
+
+# Set the system hostname
+uci set system.@system[0].hostname='paraponera'
+uci commit system
+/etc/init.d/system reload
+
+# Change root pass
+passwd
+
+# Change LAN IP Address
+uci set network.lan.ipaddr='10.10.0.1'
+uci set network.lan.netmask='255.255.255.0'
+uci commit network
+/etc/init.d/network restart
+
+# DHCP
+uci show dhcp.lan
+
+# Disable IPv6
+uci set network.lan.ipv6='0'
+uci delete network.lan.ip6assign 2>/dev/null
+uci set dhcp.lan.dhcpv6='disabled'
+uci set dhcp.lan.ra='disabled'
+uci commit network
+uci commit dhcp
+/etc/init.d/network restart
+/etc/init.d/odhcpd restart
